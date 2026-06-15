@@ -6,48 +6,52 @@ on:
       - master
 
 jobs:
+    
+#    Ubuntu Test
   test-ubuntu:
     name: Testing on Ubuntu
     runs-on: ubuntu-latest
 
     steps:
-      - name: Start Ubuntu Test
+      - name: Step1 to start Test
         uses: actions/checkout@v4
 
-      - name: Print Message
+      - name: Step 2 to print message 
         run: echo "Testing on Ubuntu..."
 
-      - name: Display OS
+      - name: Step 3 
         run: uname -a
 
-      - name: Create Test File
+      - name: Step 4 creating a test file
         run: echo "Ubuntu test by Karishma" > test-ubuntu.txt
 
-      - name: Show File
+      - name: Step 5 - displaying file 
         run: cat test-ubuntu.txt
 
-      - name: Finish Test
+      - name: Step 6 - Finishing the Test 
         run: echo "Ubuntu tests completed"
 
+
+#Windows Test
   test-windows:
     name: Testing on Windows
     runs-on: windows-latest
 
     steps:
-      - name: Start Windows Test
+      - name: Step1 to start Test
         uses: actions/checkout@v4
 
-      - name: Print Message
+      - name: Step 2 to print message 
         run: echo "Testing on Windows..."
 
-      - name: Display OS
+      - name: Step 3 
         run: systeminfo
 
-      - name: Create Test File
+      - name: Step 4 creating a test file
         run: echo "Windows test by Karishma" > test-windows.txt
 
-      - name: Show File
+      - name: Step 5 - displaying file 
         run: type test-windows.txt
 
-      - name: Finish Test
+      - name: Step 6 - Finishing the Test 
         run: echo "Windows tests completed"
