@@ -1,60 +1,53 @@
 name: Multi-OS Testing - Karishma
 
 on:
-push:
-branches:
-- master
+  push:
+    branches:
+      - master
 
 jobs:
+  test-ubuntu:
+    name: Testing on Ubuntu
+    runs-on: ubuntu-latest
 
-test-ubuntu:
-name: Testing on Ubuntu
-runs-on: ubuntu-latest
+    steps:
+      - name: Start Ubuntu Test
+        uses: actions/checkout@v4
 
+      - name: Print Message
+        run: echo "Testing on Ubuntu..."
 
-steps:
+      - name: Display OS
+        run: uname -a
 
-  - name: Start Ubuntu Test
-    uses: actions/checkout@v4
+      - name: Create Test File
+        run: echo "Ubuntu test by Karishma" > test-ubuntu.txt
 
-  - name: Print Message
-    run: echo "Testing on Ubuntu..."
+      - name: Show File
+        run: cat test-ubuntu.txt
 
-  - name: Display OS
-    run: uname -a
+      - name: Finish Test
+        run: echo "Ubuntu tests completed"
 
-  - name: Create Test File
-    run: echo "Ubuntu test by Karishma" > test-ubuntu.txt
+  test-windows:
+    name: Testing on Windows
+    runs-on: windows-latest
 
-  - name: Show File
-    run: cat test-ubuntu.txt
+    steps:
+      - name: Start Windows Test
+        uses: actions/checkout@v4
 
-  - name: Finish Test
-    run: echo "Ubuntu tests completed"
+      - name: Print Message
+        run: echo "Testing on Windows..."
 
+      - name: Display OS
+        run: systeminfo
 
-test-windows:
-name: Testing on Windows
-runs-on: windows-latest
+      - name: Create Test File
+        run: echo "Windows test by Karishma" > test-windows.txt
 
+      - name: Show File
+        run: type test-windows.txt
 
-steps:
-
-  - name: Start Windows Test
-    uses: actions/checkout@v4
-
-  - name: Print Message
-    run: echo "Testing on Windows..."
-
-  - name: Display OS
-    run: systeminfo
-
-  - name: Create Test File
-    run: echo "Windows test by Karishma" > test-windows.txt
-
-  - name: Show File
-    run: type test-windows.txt
-
-  - name: Finish Test
-    run: echo "Windows tests completed"
-
+      - name: Finish Test
+        run: echo "Windows tests completed"
